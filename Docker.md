@@ -28,6 +28,44 @@ Docker lui ne fait pas tourner en entier un nouveau OS.
 
 ![image](https://user-images.githubusercontent.com/62567511/208720165-ccc34d11-c6dd-40c1-b2cc-4f61720fc108.png)
 
+## Commencer avec docker
+
+Sous Windows on peux commencer par télécharger [Docker Desktop](https://www.docker.com/).
+Sous Linux `sudo apt-get install docker.io`
+
+- Premièrement il faudra créer un dossier pour votre projet docker sur votre ordinateur.
+
+Nous allons ensuite pour notre exemple créer un dossier "Hello-Docker" puis utiliser une image officielle que propose docker sur [hub.docker.com](hub.docker.com)
+
+Pour cela toujours dans notre dossier il faudra créer un fichier appelé `Dockerfile` (Le nom de fichier est important)
+
+Je vous propose ensuite le contenu suivant pour votre fichier : 
+
+```
+# Fetch ubuntu image
+FROM ubuntu:22.04
+
+# Install Python on image
+RUN \
+    apt-get update && \
+    apt-get install -y python3 && \
+    apt-get install -y build-essential
+    
+# Create a directory for our tests
+RUN mkdir /tests
+
+# Copy in our Python script
+COPY test.py /tests/test.py
+
+# Copy in our program under test
+COPY main.c /tests/main.c
+
+# Command that will be invoked when container starts
+ENTRYPOINT ["python3", "tests/test.py"]
+```
+
+(Cf tutoriel Digitick)
+
 
 
 
@@ -47,7 +85,7 @@ Docker lui ne fait pas tourner en entier un nouveau OS.
 # Continuous_Integration
 
 Installation de docker 
-`sudo apt-get install docker.io`
+
 
 Faire un build de l'image docker
 `docker build -t monimage .`
