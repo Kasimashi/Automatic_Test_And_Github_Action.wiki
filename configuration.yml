@@ -1,0 +1,48 @@
+# visible, save, close: yes/no, change script behaviour
+# structure_verification: yes/no, verify if the 1st header in the section is correct
+# change_data: yes/no, replace or not data inside the section with the data received from md file
+# table_style: yes/no, change or not the table style in this section
+# table_caption: yes/no, insert or not captions for the tables in this section based of the caption in the md file
+# figure_caption: yes/no, insert or not captions for the figures in this section based of the caption in the md file
+# update_fields: yes/no, update or not fields for whole word document
+script:
+  word:
+    visible: True
+    save: "yes"
+    close: "no"
+  actions:
+    structure_verification: "yes"
+    change_data: "yes"
+    table_style: "no"
+    table_caption: "yes"
+    figure_caption: "yes"
+    update_fields: "yes"
+
+# table_style: table style
+# template : template use for generation
+# proccess by folder
+# The number of the first session to complete in docx
+general:
+  table_style: "AS Table"
+  template: "template/basic_template.docx"
+  folder_proccess: 1
+  first_sec: 4
+  dest_word_file: "worddocs/output.docx"
+
+#
+# Manually split the word document into sections.
+#
+# md_file: the path to the md file fom which you are going to take data 
+# action:  if "ignore" then will be ignored
+#
+
+folder_processing:
+  md_folder: ""
+
+sections:
+- md_file: "example_chapter.md"
+  action: ""
+- md_file: "example_chapter_100.md"
+  action: "ignore"
+- md_file: "example_chapter_100.md"
+  action: ""
